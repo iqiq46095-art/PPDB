@@ -90,12 +90,9 @@
                         </div>
                         <div class="step" data-step="2">
                             2
-                            <div class="step-label">Upload Berkas</div>
+                            <div class="step-label">Selesai</div>
                         </div>
-                        <div class="step" data-step="3">
-                            3
-                            <div class="step-label">Pembayaran</div>
-                        </div>
+
                     </div>
                 </div>
 
@@ -350,75 +347,7 @@
                         </div>
                     </div>
 
-                    <!-- Step 3: Pembayaran -->
-                    <div class="step-content" data-step="3">
-                        <h3 style="margin-bottom: 20px; color: #1e3a8a;">Pembayaran Pendaftaran</h3>
-                        
-                        <div class="alert" style="background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; margin-bottom: 20px;">
-                            <i class="fas fa-info-circle"></i>
-                            <strong>Biaya Pendaftaran: Rp 150.000</strong><br>
-                            Silakan transfer ke rekening berikut dan upload bukti pembayaran.
-                        </div>
 
-                        <div class="form-group">
-                            <label class="form-label">Informasi Rekening</label>
-                            <div style="background: #f8fafc; padding: 15px; border-radius: 10px; border: 2px solid #e2e8f0;">
-                                <div style="margin-bottom: 10px;"><strong>Bank BCA</strong></div>
-                                <div style="margin-bottom: 10px;">No. Rekening: <strong>1234567890</strong></div>
-                                <div style="margin-bottom: 10px;">Atas Nama: <strong>SMK Bakti Nusantara 666</strong></div>
-                                <div style="color: #ef4444; font-size: 14px;">*Pastikan nominal transfer sesuai dengan biaya pendaftaran</div>
-                            </div>
-                        </div>
-
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label class="form-label">Nama Pengirim *</label>
-                                <input type="text" name="nama_pengirim" class="form-control" value="{{ old('nama_pengirim') }}" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">Jumlah Transfer *</label>
-                                <input type="number" name="jumlah_transfer" class="form-control" value="150000" readonly style="background: #f9fafb;">
-                            </div>
-                        </div>
-
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label class="form-label">Tanggal Transfer *</label>
-                                <input type="date" name="tanggal_transfer" class="form-control" value="{{ old('tanggal_transfer') }}" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">Bank Pengirim *</label>
-                                <select name="bank_pengirim" class="form-control" required>
-                                    <option value="">Pilih Bank</option>
-                                    <option value="BCA" {{ old('bank_pengirim') == 'BCA' ? 'selected' : '' }}>BCA</option>
-                                    <option value="BRI" {{ old('bank_pengirim') == 'BRI' ? 'selected' : '' }}>BRI</option>
-                                    <option value="BNI" {{ old('bank_pengirim') == 'BNI' ? 'selected' : '' }}>BNI</option>
-                                    <option value="Mandiri" {{ old('bank_pengirim') == 'Mandiri' ? 'selected' : '' }}>Mandiri</option>
-                                    <option value="BSI" {{ old('bank_pengirim') == 'BSI' ? 'selected' : '' }}>BSI</option>
-                                    <option value="Lainnya" {{ old('bank_pengirim') == 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label">Bukti Transfer *</label>
-                            <div class="file-upload">
-                                <input type="file" name="bukti_transfer" accept=".pdf,.jpg,.jpeg,.png" required>
-                                <div class="file-upload-label">
-                                    <i class="fas fa-receipt"></i>
-                                    <span>Pilih Bukti Transfer</span>
-                                </div>
-                            </div>
-                            <p style="font-size: 12px; color: #6b7280; margin-top: 8px;">Format: JPG, PNG, PDF (Max: 2MB)</p>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label">Catatan (Opsional)</label>
-                            <textarea name="catatan_pembayaran" class="form-control" rows="3" placeholder="Tambahkan catatan jika diperlukan">{{ old('catatan_pembayaran') }}</textarea>
-                        </div>
-                    </div>
 
                     <!-- Form Actions -->
                     <div class="form-actions">
@@ -429,7 +358,7 @@
                             Selanjutnya <i class="fas fa-arrow-right"></i>
                         </button>
                         <button type="submit" class="btn" id="submitBtn" style="display: none;">
-                            <i class="fas fa-paper-plane"></i> Kirim Pendaftaran
+                            <i class="fas fa-paper-plane"></i> Selesaikan Pendaftaran
                         </button>
                     </div>
                 </form>
@@ -438,7 +367,7 @@
     </div>
     <script>
         let currentStep = 1;
-        const totalSteps = 3;
+        const totalSteps = 2;
 
         function updateProgress() {
             const progressLine = document.getElementById('progressLine');

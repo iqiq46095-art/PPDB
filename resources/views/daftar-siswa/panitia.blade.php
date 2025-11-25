@@ -18,8 +18,8 @@
         <div>Diterima</div>
     </div>
     <div class="stat-card">
-        <div class="stat-number">{{ $pendaftarans->where('bukti_transfer', '!=', null)->count() }}</div>
-        <div>Sudah Bayar</div>
+        <div class="stat-number">{{ $pendaftarans->where('status', 'DITOLAK')->count() }}</div>
+        <div>Ditolak</div>
     </div>
 </div>
 
@@ -49,15 +49,8 @@
                     <td><strong>{{ $pendaftaran->no_pendaftaran }}</strong></td>
                     <td>{{ $pendaftaran->user->name }}</td>
                     <td>{{ $pendaftaran->nisn }}</td>
-                    <td>
-                        @if($pendaftaran->jurusan_id == 1) PPLG
-                        @elseif($pendaftaran->jurusan_id == 2) Animasi
-                        @elseif($pendaftaran->jurusan_id == 3) Akuntansi
-                        @elseif($pendaftaran->jurusan_id == 4) Pemasaran
-                        @elseif($pendaftaran->jurusan_id == 5) DKV
-                        @endif
-                    </td>
-                    <td>Gelombang {{ $pendaftaran->gelombang_id }}<br><small>Rp {{ number_format($pendaftaran->gelombang->harga ?? 100000, 0, ',', '.') }}</small></td>
+                    <td>{{ $pendaftaran->jurusan->nama ?? 'Jurusan Tidak Valid' }}</td>
+                    <td>{{ $pendaftaran->gelombang->nama ?? 'Gelombang ' . $pendaftaran->gelombang_id }}</td>
                     <td>
                         @if($pendaftaran->status == 'MENUNGGU')
                             <span class="status status-pending">{{ $pendaftaran->status }}</span>

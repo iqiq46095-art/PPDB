@@ -50,11 +50,7 @@ Route::post('/pendaftaran/submit', function(Request $request) {
         'pekerjaan_ibu' => 'required|string|max:100',
         'no_hp_ortu' => 'required|string|max:20',
         'alamat_ortu' => 'nullable|string',
-        'nama_pengirim' => 'required|string|max:150',
-        'jumlah_transfer' => 'required|integer',
-        'tanggal_transfer' => 'required|date',
-        'bank_pengirim' => 'required|string',
-        'catatan_pembayaran' => 'nullable|string'
+
     ];
     
     // Add file validation
@@ -70,9 +66,7 @@ Route::post('/pendaftaran/submit', function(Request $request) {
     if ($request->hasFile('akte_kelahiran')) {
         $validation['akte_kelahiran'] = 'required|file|max:5120';
     }
-    if ($request->hasFile('bukti_transfer')) {
-        $validation['bukti_transfer'] = 'required|file|max:2048';
-    }
+
 
     
     $request->validate($validation);
@@ -91,7 +85,7 @@ Route::post('/pendaftaran/submit', function(Request $request) {
 
         // Handle file uploads
         $filePaths = [];
-        $fileFields = ['pas_foto', 'ijazah', 'kartu_keluarga', 'akte_kelahiran', 'bukti_transfer'];
+        $fileFields = ['pas_foto', 'ijazah', 'kartu_keluarga', 'akte_kelahiran'];
         
         foreach ($fileFields as $field) {
             if ($request->hasFile($field)) {
@@ -120,11 +114,7 @@ Route::post('/pendaftaran/submit', function(Request $request) {
             'pekerjaan_ibu' => $request->pekerjaan_ibu,
             'no_hp_ortu' => $request->no_hp_ortu,
             'alamat_ortu' => $request->alamat_ortu,
-            'nama_pengirim' => $request->nama_pengirim,
-            'jumlah_transfer' => $request->jumlah_transfer,
-            'tanggal_transfer' => $request->tanggal_transfer,
-            'bank_pengirim' => $request->bank_pengirim,
-            'catatan_pembayaran' => $request->catatan_pembayaran,
+
             'status' => 'MENUNGGU',
         ];
         
